@@ -1,0 +1,16 @@
+{
+  "package_id": "pl.polskienewsy.okulary",
+  "edition": "202601",
+  "name": "Polskie newsy",
+  "version": "1.0.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Downloads headlines and summaries from TVN24, GLOBEnergia and Gramwzielone, collected in one file on GitHub.",
+      "whitelist": ["https://raw.githubusercontent.com"]
+    }
+  ],
+  "supported_languages": ["en"]
+}

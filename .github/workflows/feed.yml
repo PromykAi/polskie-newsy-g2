@@ -1,0 +1,43 @@
+name: Zbierz newsy
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/feed.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feed
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pobierz artykuły
+        run: |
+          mkdir -p out
+          # The last published file: it fills in for a site that fails now.
+          if git fetch --depth 1 origin feed; then git show FETCH_HEAD:feed.json > out/feed.json || rm -f out/feed.json; fi
+          node scripts/build-feed.mjs out/feed.json
+      - name: Opublikuj w gałęzi feed
+        working-directory: out
+        run: |
+          # One commit, replaced each time, so the repository does not grow.
+          git init -q -b feed
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add feed.json
+          git commit -qm "feed $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" feed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
