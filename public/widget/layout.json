@@ -1,0 +1,95 @@
+{
+  "card": {
+    "containerTotalNum": 4,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "header",
+        "xPosition": 16,
+        "yPosition": 4,
+        "width": 320,
+        "height": 28,
+        "content": "Polskie newsy"
+      },
+      {
+        "containerID": 2,
+        "containerName": "card1",
+        "xPosition": 16,
+        "yPosition": 32,
+        "width": 320,
+        "height": 84,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "card2",
+        "xPosition": 16,
+        "yPosition": 116,
+        "width": 320,
+        "height": 84,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "card3",
+        "xPosition": 16,
+        "yPosition": 200,
+        "width": 320,
+        "height": 84,
+        "content": ""
+      }
+    ],
+    "imageObject": []
+  },
+  "expanded": {
+    "containerTotalNum": 5,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "header",
+        "xPosition": 16,
+        "yPosition": 4,
+        "width": 544,
+        "height": 28,
+        "content": "Polskie newsy"
+      },
+      {
+        "containerID": 2,
+        "containerName": "wide1",
+        "xPosition": 16,
+        "yPosition": 32,
+        "width": 544,
+        "height": 56,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "wide2",
+        "xPosition": 16,
+        "yPosition": 94,
+        "width": 544,
+        "height": 56,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "wide3",
+        "xPosition": 16,
+        "yPosition": 156,
+        "width": 544,
+        "height": 56,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "wide4",
+        "xPosition": 16,
+        "yPosition": 218,
+        "width": 544,
+        "height": 56,
+        "content": ""
+      }
+    ],
+    "imageObject": []
+  }
+}

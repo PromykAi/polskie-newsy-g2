@@ -1,4 +1,5 @@
 node_modules/
 dist/
-public/feed.json
+/feed.json
+/widget.json
 *.ehpk

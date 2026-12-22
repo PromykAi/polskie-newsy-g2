@@ -1,13 +1,13 @@
 {
   "name": "polskie-newsy-g2",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5180 --strictPort",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "feed": "node scripts/build-feed.mjs public/feed.json",
+    "feed": "node scripts/build-feed.mjs feed.json",
     "simulate": "evenhub-simulator http://127.0.0.1:5180 --automation-port 9900",
     "test": "node --experimental-strip-types --test test/*.test.*",
     "pack": "npm run build && evenhub pack app.json dist -o polskie-newsy-g2.ehpk"

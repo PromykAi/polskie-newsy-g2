@@ -1,0 +1,64 @@
+{
+  "layout": "layout.json",
+  "config": {},
+  "interval": {
+    "seconds": 900
+  },
+  "data": {
+    "interval": 900,
+    "endpoint": "https://raw.githubusercontent.com/PromykAi/polskie-newsy-g2/feed/widget.json",
+    "request": {
+      "method": "GET",
+      "url": "https://raw.githubusercontent.com/PromykAi/polskie-newsy-g2/feed/widget.json"
+    },
+    "responseMap": {
+      "header": "$.header",
+      "card1": "$.card1",
+      "card2": "$.card2",
+      "card3": "$.card3",
+      "wide1": "$.wide1",
+      "wide2": "$.wide2",
+      "wide3": "$.wide3",
+      "wide4": "$.wide4"
+    }
+  },
+  "defaultData": {
+    "config": {},
+    "response": {
+      "header": "Polskie newsy",
+      "card1": "Pobieram…",
+      "card2": "",
+      "card3": "",
+      "wide1": "Pobieram…",
+      "wide2": "",
+      "wide3": "",
+      "wide4": ""
+    }
+  },
+  "bindings": {
+    "header": {
+      "from": "data.header"
+    },
+    "card1": {
+      "from": "data.card1"
+    },
+    "card2": {
+      "from": "data.card2"
+    },
+    "card3": {
+      "from": "data.card3"
+    },
+    "wide1": {
+      "from": "data.wide1"
+    },
+    "wide2": {
+      "from": "data.wide2"
+    },
+    "wide3": {
+      "from": "data.wide3"
+    },
+    "wide4": {
+      "from": "data.wide4"
+    }
+  }
+}

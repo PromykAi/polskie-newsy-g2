@@ -1,11 +1,13 @@
-// Collects the newest articles into one JSON file for the glasses app.
+// Collects the newest articles into one JSON file for the glasses app, and writes
+// widget.json for the Dashboard widget next to it.
 // Usage: node scripts/build-feed.mjs [file]
 // If the file already exists, it fills in for a site that cannot be read now.
 
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { dirname, join } from 'node:path'
 import { promisify } from 'node:util'
+import { widgetData } from './widget.mjs'
 import { parseArticleMeta, parseGramwzielone, parseRss } from './parse.mjs'
 
 const PER_SOURCE = 20
@@ -81,3 +83,4 @@ if (!fresh) {
 }
 mkdirSync(dirname(out), { recursive: true })
 writeFileSync(out, JSON.stringify({ schema: 1, generatedAt: now, sources }) + '\n')
+writeFileSync(join(dirname(out), 'widget.json'), JSON.stringify(widgetData(sources, now)) + '\n')
