@@ -2,14 +2,14 @@
   "layout": "layout.json",
   "config": {},
   "interval": {
-    "seconds": 900
+    "seconds": 300
   },
   "data": {
-    "interval": 900,
-    "endpoint": "https://raw.githubusercontent.com/PromykAi/polskie-newsy-g2/feed/widget.json",
+    "interval": 300,
+    "endpoint": "https://polskie-newsy-g2.promyk-ai.workers.dev/widget.json",
     "request": {
       "method": "GET",
-      "url": "https://raw.githubusercontent.com/PromykAi/polskie-newsy-g2/feed/widget.json"
+      "url": "https://polskie-newsy-g2.promyk-ai.workers.dev/widget.json"
     },
     "responseMap": {
       "header": "$.header",

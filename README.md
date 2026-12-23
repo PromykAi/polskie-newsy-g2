@@ -16,13 +16,14 @@ Listę można też przeglądać na telefonie. Dotknięty tam artykuł otwiera si
 
 ## Widżet
 
-Na pulpicie okularów pokazuje najnowszy nagłówek z każdego serwisu, a po rozwinięciu cztery nagłówki. Wymaga aplikacji Even Realities 2.5.0 lub nowszej.
+Na pulpicie okularów pokazuje najnowszy nagłówek z każdego serwisu, a po rozwinięciu cztery nagłówki. Zmienia je co 5 minut. Wymaga aplikacji Even Realities 2.5.0 lub nowszej.
 Widżet wyświetla dane z `widget.json` według `public/widget/manifest.json` i `public/widget/layout.json`. Symulator nie pokazuje widżetów.
 
 ## Jak to działa
 
-`.github/workflows/feed.yml` dwa razy na godzinę zbiera artykuły i zapisuje je w plikach `feed.json` i `widget.json` w gałęzi `feed`.
-Aplikacja pobiera ten plik po otwarciu i potem co 15 minut. Repozytorium musi być publiczne, bo aplikacja czyta plik bez logowania.
+Serwis w Cloudflare (`worker/`, `wrangler.jsonc`) działa co 5 minut. Za każdym razem odczytuje jeden portal, więc każdy jest sprawdzany co 15 minut, i wybiera kolejne nagłówki na widżet: najpierw najnowsze niepokazane, a gdy ich zabraknie, pokazane najdawniej.
+Aplikacja pobiera `/feed.json`, a widżet `/widget.json`. Pod adresem głównym serwisu widać stan każdego portalu. Każdy push do `main` wdraża serwis od nowa.
+`.github/workflows/feed.yml` robi zapasową kopię w gałęzi `feed`, używaną, gdy portal odmówi serwisowi. GitHub nie uruchamia tego harmonogramu regularnie.
 TVN24 i GLOBEnergia są czytane z RSS, a Gramwzielone ze strony głównej, bo jego RSS jest pusty. Artykuły sponsorowane oznaczone na Gramwzielone są pomijane.
 Gdy jeden serwis nie odpowiada, zostają jego poprzednie artykuły.
 
