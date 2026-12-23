@@ -3,3 +3,4 @@ dist/
 /feed.json
 /widget.json
 *.ehpk
+.wrangler/
