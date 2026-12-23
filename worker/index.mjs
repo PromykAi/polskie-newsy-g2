@@ -9,8 +9,8 @@ const BACKUP = 'https://raw.githubusercontent.com/PromykAi/polskie-newsy-g2/feed
 /** Pages of new Gramwzielone articles read in one run, to stay within the free plan's processor time. */
 const DETAILS_PER_RUN = 4
 const HEAD_CHARS = 20000
-/** Older data than this means that the schedule missed a run. */
-const STALE_MS = 6 * 60 * 1000
+/** The widget asks every 5 minutes, so with this limit it gets new headlines even without the schedule. */
+const STALE_MS = 4.5 * 60 * 1000
 
 async function get(url) {
   const res = await fetch(url, {
