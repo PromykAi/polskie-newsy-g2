@@ -25,7 +25,8 @@ test('service: uses the copy or keeps running when a site fails, and serves the 
   const store = new Map()
   const env = { NEWS: { get: async (k) => JSON.parse(store.get(k) ?? 'null'), put: async (k, v) => void store.set(k, v) } }
   const ask = (path) => worker.fetch(new Request('https://x.dev' + path), env)
-  assert.equal((await ask('/widget.json')).status, 503)
+  assert.equal((await ask('/robots.txt')).status, 404)
+  t.mock.timers.enable({ apis: ['Date'], now: START })
   t.mock.method(console, 'error', () => {})
   t.mock.method(globalThis, 'fetch', async (url) =>
     String(url).includes('tvn24')
@@ -33,7 +34,14 @@ test('service: uses the copy or keeps running when a site fails, and serves the 
       : String(url).includes('githubusercontent')
         ? Response.json({ sources: [{ id: 'globenergia', fetchedAt: '2026-12-22T11:30:00.000Z', items: [art(7, -90)] }] })
         : new Response('', { status: 403 }))
-  for (let i = 0; i < 3; i++) await worker.scheduled({ scheduledTime: START + i * STEP }, env)
+  // The first request fills the empty store; later ones only after the schedule stopped.
+  const at = async () => (await (await ask('/')).json()).generatedAt
+  assert.equal(await at(), new Date(START).toISOString())
+  await worker.scheduled({ scheduledTime: START + STEP }, env)
+  t.mock.timers.setTime(START + STEP + 60000)
+  assert.equal(await at(), new Date(START + STEP).toISOString())
+  t.mock.timers.setTime(START + 3 * STEP)
+  assert.equal(await at(), new Date(START + 3 * STEP).toISOString())
   const res = await ask('/widget.json')
   assert.equal(res.headers.get('access-control-allow-origin'), '*')
   assert.equal((await res.json()).card1, 'TVN24 12:00 Nowe')

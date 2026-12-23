@@ -9,11 +9,13 @@ const BACKUP = 'https://raw.githubusercontent.com/PromykAi/polskie-newsy-g2/feed
 /** Pages of new Gramwzielone articles read in one run, to stay within the free plan's processor time. */
 const DETAILS_PER_RUN = 4
 const HEAD_CHARS = 20000
+/** Older data than this means that the schedule missed a run. */
+const STALE_MS = 6 * 60 * 1000
 
 async function get(url) {
   const res = await fetch(url, {
     headers: { 'User-Agent': 'polskie-newsy-g2/1.0 (personal news reader)' },
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(4000),
   })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   return res.text()
@@ -63,12 +65,14 @@ async function refresh(source, now) {
 
 async function tick(env, now) {
   const state = (await env.NEWS.get(KEY, 'json')) ?? empty()
-  // One site per run, so each is read every 15 minutes.
-  await refresh(state.sources[state.run % state.sources.length], now)
+  // One site per run, so each is read every 15 minutes. Sites with no articles yet are read every time.
+  const turn = state.run % state.sources.length
+  await Promise.all(state.sources.filter((s, i) => i === turn || !s.items.length).map((s) => refresh(s, now)))
   state.run++
   state.generatedAt = new Date(now).toISOString()
   state.widget = nextWidget(state, now)
   await env.NEWS.put(KEY, JSON.stringify(state))
+  return state
 }
 
 const json = (value, status = 200) =>
@@ -88,14 +92,13 @@ export default {
 
   async fetch(request, env) {
     const { pathname } = new URL(request.url)
-    const state = await env.NEWS.get(KEY, 'json')
-    if (!state) return json({ error: 'not ready yet' }, 503)
+    if (!['/', '/feed.json', '/widget.json'].includes(pathname)) return json({ error: 'not found' }, 404)
+    let state = await env.NEWS.get(KEY, 'json')
+    // The app's own requests keep the news moving when the schedule does not run.
+    if (!state || Date.now() - Date.parse(state.generatedAt) > STALE_MS) state = await tick(env, Date.now())
     const { generatedAt, sources, widget } = state
     if (pathname === '/widget.json') return json(widget)
     if (pathname === '/feed.json') return json({ schema: 1, generatedAt, sources })
-    if (pathname === '/') {
-      return json({ generatedAt, sources: sources.map(({ name, fetchedAt, error, items }) => ({ name, fetchedAt, error, articles: items.length })) })
-    }
-    return json({ error: 'not found' }, 404)
+    return json({ generatedAt, sources: sources.map(({ name, fetchedAt, error, items }) => ({ name, fetchedAt, error, articles: items.length })) })
   },
 }
